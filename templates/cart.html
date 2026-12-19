@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | NMGHM</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .cart-page {
+            max-width: 1050px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .cart-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .cart-heading h1 {
+            color: #4B2E20;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .cart-heading p {
+            color: #8b7565;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .cart-card, .summary-card {
+            background: #FFF9F0;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(75,46,32,0.09);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid #eadfd2;
+        }
+
+        .cart-item h3 {
+            color: #4B2E20;
+            margin: 0 0 8px;
+        }
+
+        .cart-item p {
+            color: #8b7565;
+            margin: 5px 0;
+        }
+
+        .item-total {
+            color: #4B2E20;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .summary-card h2 {
+            color: #4B2E20;
+            margin-top: 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 22px 0;
+            color: #725642;
+        }
+
+        .summary-total {
+            border-top: 1px solid #eadfd2;
+            padding-top: 18px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #4B2E20;
+        }
+
+        .shop-button {
+            display: block;
+            text-align: center;
+            background: #4B2E20;
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .shop-button:hover {
+            background: #A47752;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .empty-cart .cart-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart h2 {
+            color: #4B2E20;
+        }
+
+        .empty-cart p {
+            color: #8b7565;
+        }
+
+        @media (max-width: 700px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="cart-page">
+
+        <div class="cart-heading">
+            <h1>My Shopping Cart</h1>
+            <p>A little something special is waiting for you.</p>
+        </div>
+
+        {% if cart_products %}
+
+        <div class="cart-layout">
+
+            <section class="cart-card">
+                <h2>Your Items</h2>
+
+                {% for item in cart_products %}
+                <div class="cart-item">
+                    <div>
+                        <h3>{{ item.product.get_name() }}</h3>
+                        <p>Price: {{ item.product.get_price() }}</p>
+                        <form action="{{ url_for('update_cart', product_id=item.product.get_product_id()) }}"
+      method="POST">
+
+    <label>Quantity:</label>
+
+    <input type="number"
+           name="quantity"
+           value="{{ item.quantity }}"
+           min="1"
+           required>
+
+    <button type="submit" class="update-button">
+        Update
+    </button>
+
+</form>
+                    </div>
+
+                    <div class="item-total">
+    {{ item.total }}
+
+    <a href="{{ url_for('remove_from_cart', product_id=item.product.get_product_id()) }}"
+       class="remove-button">
+        Remove
+    </a>
+</div>
+                </div>
+                {% endfor %}
+            </section>
+
+            <aside class="summary-card">
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Items</span>
+                    <span>{{ cart_products|length }}</span>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>Subtotal</span>
+                    <span>{{ subtotal }}</span>
+                </div>
+
+                <a href="{{ url_for('home') }}" class="shop-button">
+                    Continue Shopping
+                    <a href="{{ url_for('checkout') }}" class="shop-button">
+    Proceed to Checkout
+</a>
+                </a>
+            </aside>
+
+        </div>
+
+        {% else %}
+
+        <section class="cart-card empty-cart">
+            <div class="cart-icon">🛍️</div>
+            <h2>Your Cart is Waiting</h2>
+            <p>Looks like you haven't added anything yet.</p>
+
+            <a href="{{ url_for('home') }}" class="shop-button">
+                Explore Products
+            </a>
+        </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
