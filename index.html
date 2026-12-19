@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NMGHM - Online Book and Toy Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <div class="top-bar">
+        Welcome to NMGHM – Books & Toys Store
+    </div>
+
+    <header>
+        <h1>NMGHM</h1>
+       <nav>
+    <a href="/">Home</a>
+    <a href="/products">Products</a>
+    <a href="{{ url_for('view_inventory') }}">Inventory</a>
+    <a href="{{ url_for('view_cart') }}">Cart</a>
+    <a href="{{ url_for('view_orders') }}">Orders</a>
+</nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="flash-message">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">BOOKS · TOYS · PRODUCTS</p>
+                <h2>NMGHM – Online Book and Toy Store</h2>
+
+                <p class="description">
+                    Browse our collection of books and toys.
+                </p>
+
+                <a href="/products" class="explore-button">
+                    Explore Products →
+                </a>
+            </div>
+        </section>
+
+        <section class="products-section">
+
+            <p class="eyebrow">OUR COLLECTION</p>
+            <h2>Books & Toys</h2>
+
+            <form action="/" method="GET" class="search-form">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by product name or ID..."
+                    value="{{ request.args.get('search', '') }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="category"
+                    value="{{ request.args.get('category', 'all') }}"
+                >
+
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="category-filter">
+                <a href="/?category=all">All</a>
+                <a href="/?category=books">Books</a>
+                <a href="/?category=toys">Toys</a>
+            </div>
+
+            <div class="products-container">
+
+                {% for product in products %}
+                <div class="product-item">
+
+                    {% if product.get_product_id() == "B001" %}
+                        <img src="{{ url_for('static', filename='images/python_book.png') }}" alt="Python Book">
+                    {% else %}
+                        <img src="{{ url_for('static', filename='images/teddy_bear.png') }}" alt="Teddy Bear">
+                    {% endif %}
+
+                    <h3>{{ product.get_name() }}</h3>
+                    <p>Price: {{ product.get_price() }}</p>
+                    <p>Product ID: {{ product.get_product_id() }}</p>
+                    <a href="{{ url_for('add_to_cart', product_id=product.get_product_id()) }}" class="add-cart-button">
+    Add to Cart
+</a>
+
+                </div>
+                {% else %}
+                    <p>No products found.</p>
+                {% endfor %}
+
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | NMGHM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .checkout-container {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 35px;
+            background: #FFF9F0;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(75,46,32,0.10);
+        }
+
+        .checkout-container h1 {
+            text-align: center;
+            color: #4B2E20;
+        }
+
+        .checkout-container p {
+            text-align: center;
+            color: #8b7565;
+            margin-bottom: 30px;
+        }
+
+        .checkout-container label {
+            display: block;
+            color: #4B2E20;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        .checkout-container select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #D8C3AF;
+            border-radius: 9px;
+            background: white;
+        }
+
+        .checkout-container button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #4B2E20;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .checkout-container button:hover {
+            background: #A47752;
+        }
+
+        .student-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #4B2E20;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="checkout-container">
+
+        <h1>Complete Your Order</h1>
+        <p>Just a few details before your order is ready.</p>
+
+        <form method="POST">
+
+            <label for="country">Select Your Country</label>
+
+            <select name="country" id="country" required>
+                <option value="Other">Other</option>
+                <option value="Syria">Syria</option>
+                <option value="Egypt">Egypt</option>
+            </select>
+
+            <label>Student Discount</label>
+
+            <div class="student-option">
+                <input type="radio" name="is_student" value="yes" id="yes" required>
+                <label for="yes">Yes, I am a student</label>
+            </div>
+
+            <div class="student-option">
+                <input type="radio" name="is_student" value="no" id="no">
+                <label for="no">No</label>
+            </div>
+
+            <button type="submit">Calculate My Total</button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
