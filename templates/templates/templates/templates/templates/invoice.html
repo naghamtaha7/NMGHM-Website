@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Invoice | NMGHM</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .invoice-container {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 35px;
+            background: #FFF9F0;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(75,46,32,0.10);
+        }
+
+        .invoice-header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eadfd2;
+        }
+
+        .invoice-header h1 {
+            color: #4B2E20;
+            font-size: 34px;
+        }
+
+        .invoice-header p {
+            color: #8b7565;
+        }
+
+        .invoice-details {
+            padding: 25px 0;
+        }
+
+        .invoice-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 18px 0;
+            color: #725642;
+        }
+
+        .discount {
+            color: #56805A;
+        }
+
+        .final-total {
+            border-top: 1px solid #eadfd2;
+            padding-top: 22px;
+            margin-top: 25px;
+            font-size: 23px;
+            font-weight: bold;
+            color: #4B2E20;
+        }
+
+        .invoice-footer {
+            text-align: center;
+            color: #8b7565;
+            margin-top: 30px;
+        }
+
+        .invoice-button {
+            display: block;
+            text-align: center;
+            background: #4B2E20;
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-top: 25px;
+        }
+
+        .invoice-button:hover {
+            background: #A47752;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="invoice-container">
+
+        <div class="invoice-header">
+            <h1>NMGHM</h1>
+            <h2>Order Invoice</h2>
+            <p>Thank you for shopping with us!</p>
+            <p><strong>Order ID:</strong> {{ order_id }}</p>
+<p><strong>Order Status:</strong> {{ order_status }}</p>
+        </div>
+
+        <section class="invoice-details">
+
+            <div class="invoice-row">
+                <span>Country</span>
+                <strong>{{ country.title() }}</strong>
+            </div>
+
+            <div class="invoice-row">
+                <span>Student</span>
+                <strong>{{ "Yes" if is_student else "No" }}</strong>
+            </div>
+
+            <div class="invoice-row">
+                <span>Subtotal</span>
+                <strong>{{ "%.2f"|format(result.subtotal) }}</strong>
+            </div>
+
+            <div class="invoice-row discount">
+                <span>Country Discount</span>
+                <strong>-{{ "%.2f"|format(result.country_discount) }}</strong>
+            </div>
+
+            <div class="invoice-row discount">
+                <span>Student Discount</span>
+                <strong>-{{ "%.2f"|format(result.student_discount) }}</strong>
+            </div>
+
+            <div class="invoice-row final-total">
+                <span>Final Total</span>
+                <strong>{{ "%.2f"|format(result.final_total) }}</strong>
+            </div>
+
+        </section>
+
+        <div class="invoice-footer">
+            <p>We appreciate your visit!</p>
+            <a href="{{ url_for('home') }}" class="invoice-button">
+                Back to Store
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>
